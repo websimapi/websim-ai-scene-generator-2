@@ -16,12 +16,12 @@ export function initializeCanvas(canvasElement) {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
+    canvas.addEventListener('mousedown', onMouseDown);
     canvas.addEventListener('mousemove', onMouseMove);
     canvas.addEventListener('mouseup', onMouseUp);
     canvas.addEventListener('click', onClick);
     canvas.addEventListener('dragover', onDragOver);
     canvas.addEventListener('drop', onDrop);
-    canvas.addEventListener('mousemove', onMouseDown);
     
     document.getElementById('tool-move').addEventListener('click', () => setTool('move'));
     document.getElementById('tool-add').addEventListener('click', () => setTool('add'));
@@ -210,4 +210,3 @@ function onClick(e) {
 export function getSelectedAsset() {
     return sceneState.assets.find(a => a.id === selectedAssetId);
 }
-
